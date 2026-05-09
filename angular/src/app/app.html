@@ -1,0 +1,67 @@
+<div class="container">
+  <header>
+    <h1>🎵 AI Music Recommender</h1>
+    <nav>
+      <button [class.active]="activeTab() === 'search'" (click)="setTab('search')">Recherche</button>
+      <button [class.active]="activeTab() === 'history'" (click)="setTab('history')">Historique</button>
+    </nav>
+  </header>
+
+  @if (activeTab() === 'search') {
+  <main>
+    <div class="search-box">
+      <input 
+        type="text" 
+        [ngModel]="prompt()" 
+        (ngModelChange)="onSearchInput($event)"
+        placeholder="Décrivez ce que vous voulez écouter..." 
+        (keyup.enter)="search()"
+        [disabled]="isLoading()"
+      />
+      <button (click)="search()" [disabled]="isLoading() || !prompt().trim()">
+        @if (!isLoading()) {
+          <span>Rechercher</span>
+        } @else {
+          <span>Chargement...</span>
+        }
+      </button>
+    </div>
+
+    @if (errorMessage()) {
+    <div class="error-msg">
+      {{ errorMessage() }}
+    </div>
+    }
+
+    @if (recommendations().length > 0 && !isLoading()) {
+    <div class="results">
+      <h2>Résultats de la recommandation</h2>
+      <ul>
+        @for (rec of recommendations(); track rec.title) {
+        <li>
+          <div class="song-info">
+            <span class="title">{{ rec.title }}</span>
+            <span class="artist">{{ rec.artist }}</span>
+          </div>
+          <div class="actions">
+            <button (click)="searchYoutube(rec)" class="yt-btn" title="Chercher sur YouTube">
+              YouTube
+            </button>
+            <button (click)="searchYoutubeMusic(rec)" class="ytm-btn" title="Chercher sur YouTube Music">
+              YT Music
+            </button>
+          </div>
+        </li>
+        }
+      </ul>
+    </div>
+    }
+  </main>
+  }
+
+  @if (activeTab() === 'history') {
+  <main>
+    <search-history [history]="history()"></search-history>
+  </main>
+  }
+</div>

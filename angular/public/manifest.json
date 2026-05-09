@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "AI Music Recommender",
+  "version": "1.0",
+  "description": "Une extension qui recommande de la musique avec un LLM local",
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "AI Music"
+  },
+  "host_permissions": [
+    "http://localhost:11434/*",
+    "http://127.0.0.1:11434/*"
+  ]
+}
